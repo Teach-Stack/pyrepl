@@ -5,8 +5,10 @@
   import { editor } from '#lib/state/index.js'
 </script>
 
+<!-- nodebounce: the default 300ms debounce lets Run, Share and REPL switching read stale code -->
 <CodeMirror
   bind:value={editor.value}
+  nodebounce
   readonly={editor.readOnly}
   lang={python()}
   tabSize={4}
