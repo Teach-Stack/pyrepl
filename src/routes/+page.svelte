@@ -58,9 +58,11 @@
 </svelte:head>
 <Welcome />
 <main
-  class:biggerTerminal={terminal.expanded}
-  class:fullWidthTerminal={terminal.fullWidth}
-  class:readOnly={editor.readOnly}
+  class={{
+    biggerTerminal: terminal.expanded,
+    fullWidthTerminal: terminal.fullWidth,
+    readOnly: editor.readOnly,
+  }}
 >
   <Header />
 

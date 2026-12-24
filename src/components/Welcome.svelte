@@ -43,7 +43,7 @@
     </div>
 
     <div class="flex">
-      <button class="primary" onclick={() => dialog?.close()}> Get Started </button>
+      <button class="primary" onclick={() => dialog?.close()}>Get Started</button>
     </div>
   </div>
 </dialog>

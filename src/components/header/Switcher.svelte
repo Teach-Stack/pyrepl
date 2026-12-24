@@ -52,8 +52,8 @@
     <hr />
     <div class="reel">
       {#each sortedRepls as repl (repl.id)}
-        {@const isCurrent = repl.id === repls.currentReplId}
-        <div class:current={isCurrent} class="repl">
+        {const isCurrent = $derived(repl.id === repls.currentReplId)}
+        <div class={['repl', { current: isCurrent }]}>
           <button
             onclick={() => switchToRepl(repl.id)}
             class="unstyled"
@@ -64,12 +64,10 @@
                 {repl.name}
               </span>
               {#if isCurrent}
-                <span class="primary tag"> Current </span>
+                <span class="primary tag">Current</span>
               {/if}
             </div>
-            <time class="fluid" datetime={repl.updated}>
-              Updated {repl.updated}
-            </time>
+            <time class="fluid" datetime={repl.updated}>Updated {repl.updated}</time>
           </button>
 
           {#if userRepls.length > 1}
