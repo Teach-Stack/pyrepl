@@ -1,3 +1,4 @@
+// oxlint-disable-next-line import/default -- Vite's ?worker suffix generates the default export
 import Worker from '#lib/worker/index.js?worker'
 import { eventType, type WorkerEvent, type ReadyEvent } from '#lib/worker/events.js'
 
