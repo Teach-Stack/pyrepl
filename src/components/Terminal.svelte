@@ -69,7 +69,8 @@
     } else if (domEvent.key === 'Backspace') {
       if (terminal.currentLine.length > 0) {
         terminal.currentLine = terminal.currentLine.slice(0, -1)
-        terminal.el.write('\b \b')
+        // reverse wraparound (mode 45) lets \b step back onto the previous wrapped row
+        terminal.el.write('\x1b[?45h\b \b\x1b[?45l')
       }
     } else if (printable) {
       terminal.currentLine += key

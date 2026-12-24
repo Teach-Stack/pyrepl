@@ -79,9 +79,7 @@
         Stop
       </button>
     {:else}
-      <button class="success" aria-details="run code in code repl" onclick={runPython}>
-        Run
-      </button>
+      <button class="success" aria-details="run code in code repl" onclick={runPython}>Run</button>
     {/if}
 
     <button class="primary" aria-details="copy share link to code repl" onclick={shareCode}>

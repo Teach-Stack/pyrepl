@@ -24,7 +24,7 @@
       <h5>Read Only Mode</h5>
       <p class="fs-xs">You are viewing a shared REPL, save a copy to make changes</p>
     </div>
-    <button onclick={saveAsNew}> Save </button>
+    <button onclick={saveAsNew}>Save</button>
   </div>
 {/if}
 

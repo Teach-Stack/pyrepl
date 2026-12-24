@@ -1,6 +1,6 @@
 {
   "name": "pyrepl",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "license": "AGPL-3.0-only",
   "type": "module",
   "imports": {
@@ -22,29 +22,29 @@
     "@signaldb/core": "^1.8.1",
     "@signaldb/indexeddb": "^1.1.0",
     "@signaldb/svelte": "^1.1.1",
-    "@sveltejs/adapter-static": "^4.0.0",
-    "@teach-stack/css": "^0.1.4",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@teach-stack/css": "^0.1.6",
     "@xterm/xterm": "^6.0.0",
-    "fflate": "^0.8.3",
+    "fflate": "^0.8.4",
     "nanoid": "^6.0.2",
-    "pyodide": "^314.0.7",
+    "pyodide": "^314.0.8",
     "svelte-codemirror-editor": "^2.1.0"
   },
   "devDependencies": {
-    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@iconify-json/svg-spinners": "^1.2.4",
     "@iconify-json/teenyicons": "^1.2.2",
-    "@sveltejs/kit": "^3.0.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@types/node": "^24.19.2",
-    "oxfmt": "^0.72.0",
-    "oxlint": "^1.87.0",
-    "svelte": "^5.57.2",
-    "svelte-check": "^4.7.6",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",
-    "unplugin-icons": "^24.0.0",
-    "vite": "^8.3.4",
-    "wrangler": "^4.149.0"
+    "unplugin-icons": "^24.0.1",
+    "vite": "^8.4.5",
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@12.11.2"
 }

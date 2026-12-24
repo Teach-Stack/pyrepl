@@ -2,21 +2,22 @@
   import DocumentsOutline from '~icons/teenyicons/documents-outline'
   import BinOutline from '~icons/teenyicons/bin-outline'
 
+  import { closeOnOutsideClick } from '#lib'
   import { repls } from '#lib/state/index.js'
 
-  let open = $state(false)
+  let dialog: HTMLDialogElement | undefined
 
   let userRepls = $derived(repls.ready ? repls.store.find().fetch() : [])
 
   function switchToRepl(id: string) {
     repls.setCurrentId(id)
-    open = false
+    dialog?.close()
   }
 
   async function createNewRepl() {
     const id = await repls.create()
     repls.setCurrentId(id)
-    open = false
+    dialog?.close()
   }
 
   async function deleteRepl(id: string) {
@@ -29,16 +30,14 @@
 </script>
 
 <button
-  onclick={() => (open = true)}
+  onclick={() => dialog?.showModal()}
   aria-label="Open REPL Management"
   title="Manage Your REPLs"
-  command="show-modal"
-  commandfor="repl-switcher"
 >
   <DocumentsOutline />
 </button>
 
-<dialog id="repl-switcher" closedby="any">
+<dialog bind:this={dialog} {@attach closeOnOutsideClick}>
   <h5>Your REPLs</h5>
 
   <div class="stack">
@@ -53,8 +52,8 @@
     <hr />
     <div class="reel">
       {#each sortedRepls as repl (repl.id)}
-        {@const isCurrent = repl.id === repls.currentReplId}
-        <div class:current={isCurrent} class="repl">
+        {const isCurrent = $derived(repl.id === repls.currentReplId)}
+        <div class={['repl', { current: isCurrent }]}>
           <button
             onclick={() => switchToRepl(repl.id)}
             class="unstyled"
@@ -65,12 +64,10 @@
                 {repl.name}
               </span>
               {#if isCurrent}
-                <span class="primary tag"> Current </span>
+                <span class="primary tag">Current</span>
               {/if}
             </div>
-            <time class="fluid" datetime={repl.updated}>
-              Updated {repl.updated}
-            </time>
+            <time class="fluid" datetime={repl.updated}>Updated {repl.updated}</time>
           </button>
 
           {#if userRepls.length > 1}
