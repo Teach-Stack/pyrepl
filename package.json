@@ -1,6 +1,6 @@
 {
   "name": "pyrepl",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "license": "AGPL-3.0-only",
   "type": "module",
   "imports": {
