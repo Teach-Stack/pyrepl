@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { closeOnOutsideClick } from '#lib'
+
   let dialog: HTMLDialogElement | undefined
 
   $effect(() => {
@@ -20,7 +22,7 @@
 <dialog
   bind:this={dialog}
   onclose={() => localStorage.setItem('welcomeDismissed', 'true')}
-  closedby="any"
+  {@attach closeOnOutsideClick}
 >
   <div class="stack">
     <h5>Welcome to PyREPL</h5>
